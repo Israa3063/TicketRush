@@ -12,12 +12,12 @@ public class BookingTicketType {
     @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Long id;
     private int numberOfTickets;
-    private BigDecimal ticketPrice;
+    private BigDecimal unitPrice;
     private BigDecimal totalPrice;
     public BookingTicketType() {}
     public BookingTicketType(int numberOfTickets, BigDecimal ticketPrice, BigDecimal totalPrice, TicketType ticketType, Booking booking) {
         this.numberOfTickets = numberOfTickets;
-        this.ticketPrice = ticketPrice;
+        this.unitPrice = ticketPrice;
         this.totalPrice = totalPrice;
         this.ticketType = ticketType;
         this.booking = booking;
@@ -26,8 +26,8 @@ public class BookingTicketType {
     public void setId(Long id) {this.id = id;}
     public int getNumberOfTickets() {return numberOfTickets;}
     public void setNumberOfTickets(int numberOfTickets) {this.numberOfTickets = numberOfTickets;}
-    public BigDecimal getTicketPrice() {return ticketPrice;}
-    public void setTicketPrice(BigDecimal ticketPrice) {this.ticketPrice = ticketPrice;}
+    public BigDecimal getTicketPrice() {return unitPrice;}
+    public void setTicketPrice(BigDecimal ticketPrice) {this.unitPrice = ticketPrice;}
     public BigDecimal getTotalPrice() {return totalPrice;}
     public void setTotalPrice(BigDecimal totalPrice) {this.totalPrice = totalPrice;}
     public TicketType getTicketType() {return ticketType;}

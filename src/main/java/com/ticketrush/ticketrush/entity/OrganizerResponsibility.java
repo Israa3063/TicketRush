@@ -3,7 +3,7 @@ package com.ticketrush.ticketrush.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "organizer_responsibilities", uniqueConstraints = @UniqueConstraint(columnNames = {"user_id","name"}))
+@Table(name = "organizer_responsibilities", uniqueConstraints = @UniqueConstraint(columnNames = {"user_id","event_id","name"}))
 public class OrganizerResponsibility {
 
     @Id

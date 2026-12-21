@@ -19,7 +19,7 @@ public class Event {
 
     public Event() {}
     public Event(String name, LocalDateTime date, String organization, String description,
-                 int totalNumberOfTickets, Set<Booking> bookings,
+                 Set<Booking> bookings,
                  Set<OrganizerResponsibility> organizerResponsibilities,
                  Location location, Set<EventTicketType> eventTicketTypes)
     {
@@ -27,7 +27,6 @@ public class Event {
         this.date = date;
         this.organization = organization;
         this.description = description;
-    //    this.totalNumberOfTickets = totalNumberOfTickets;
         this.bookings = bookings;
         this.organizerResponsibilities = organizerResponsibilities;
         this.location = location;
@@ -44,8 +43,6 @@ public class Event {
     public void setOrganization(String organization) {this.organization = organization;}
     public String getDescription() {return description;}
     public void setDescription(String description) {this.description = description;}
-  //  public int getTotalNumberOfTickets() {return totalNumberOfTickets;}
-  //  public void setTotalNumberOfTickets(int totalNumberOfTickets) {this.totalNumberOfTickets = totalNumberOfTickets;}
     public Set<Booking> getBookings() {return bookings;}
     public void setBookings(Set<Booking> bookings) {this.bookings = bookings;}
     public Set<OrganizerResponsibility> getOrganizerResponsibilities() {return organizerResponsibilities;}
