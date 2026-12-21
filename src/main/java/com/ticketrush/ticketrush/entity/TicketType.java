@@ -14,10 +14,10 @@ public class TicketType {
     private Long id;
     private String name;
     public TicketType() {}
-    public TicketType(String name , Set<EventTicketType> eventTicketTypes, Set<BookingTicketType> bookingTicketTypes) {
+    public TicketType(String name , Set<EventTicketType> eventTicketTypes ) {
         this.name = name;
         this.eventTicketTypes = eventTicketTypes;
-        this.bookingTicketTypes = bookingTicketTypes;
+      //  this.bookingTicketTypes = bookingTicketTypes;
     }
     public Long getId() {return id;}
     public void setId(Long id) {this.id = id;}
@@ -25,11 +25,11 @@ public class TicketType {
     public void setName(String name) {this.name = name;}
     public Set<EventTicketType> getEventTicketTypes() {return eventTicketTypes;}
     public void setEventTicketTypes(Set<EventTicketType> eventTicketTypes) {this.eventTicketTypes = eventTicketTypes;}
-    public Set<BookingTicketType> getBookingTicketTypes() {return bookingTicketTypes;}
-    public void setBookingTicketTypes(Set<BookingTicketType> bookingTicketTypes) {this.bookingTicketTypes = bookingTicketTypes;}
+ //   public Set<BookingTicketType> getBookingTicketTypes() {return bookingTicketTypes;}
+ //   public void setBookingTicketTypes(Set<BookingTicketType> bookingTicketTypes) {this.bookingTicketTypes = bookingTicketTypes;}
     @OneToMany(mappedBy = "ticketType")
     private Set<EventTicketType> eventTicketTypes = new HashSet<>();
-    @OneToMany(mappedBy = "ticketType")
-    private Set<BookingTicketType> bookingTicketTypes = new HashSet<>();
+    //@OneToMany(mappedBy = "ticketType")
+    //private Set<BookingTicketType> bookingTicketTypes = new HashSet<>();
 
 }

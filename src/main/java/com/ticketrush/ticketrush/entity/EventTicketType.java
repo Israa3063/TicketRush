@@ -8,11 +8,11 @@ public class EventTicketType {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    private BigDecimal ticketPrice;
+    private BigDecimal unitPrice;
     private int numberOfTickets;
 
     public EventTicketType(BigDecimal ticketPrice, Event event, TicketType ticketType, int numberOfTickets) {
-        this.ticketPrice = ticketPrice;
+        this.unitPrice = ticketPrice;
         this.event = event;
         this.ticketType = ticketType;
         this.numberOfTickets = numberOfTickets;
@@ -20,16 +20,14 @@ public class EventTicketType {
     public EventTicketType() {}
     public Long getId() {return id;}
     public void setId(Long id) {this.id = id;}
-    public BigDecimal getTicketPrice() {return ticketPrice;}
-    public void setTicketPrice(BigDecimal ticketPrice) {this.ticketPrice = ticketPrice;}
+    public BigDecimal getUnitPrice() {return unitPrice;}
+    public void setUnitPrice(BigDecimal ticketPrice) {this.unitPrice = ticketPrice;}
     public int getNumberOfTickets() {return numberOfTickets;}
     public void setNumberOfTickets(int numberOfTickets) {this.numberOfTickets = numberOfTickets;}
     public Event getEvent() {return event;}
     public void setEvent(Event event) {this.event = event;}
     public TicketType getTicketType() {return ticketType;}
     public void setTicketType(TicketType ticketType) {this.ticketType = ticketType;}
-
-
     @ManyToOne
     @JoinColumn(name = "event_id")
     private Event event;

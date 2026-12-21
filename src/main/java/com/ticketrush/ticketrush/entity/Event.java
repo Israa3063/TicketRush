@@ -15,7 +15,7 @@ public class Event {
     private LocalDateTime date;
     private String organization;
     private String description;
-  //  private int totalNumberOfTickets;
+
 
     public Event() {}
     public Event(String name, LocalDateTime date, String organization, String description,
