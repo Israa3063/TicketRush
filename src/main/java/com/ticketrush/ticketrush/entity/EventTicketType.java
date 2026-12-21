@@ -4,20 +4,20 @@ import java.math.BigDecimal;
 
 @Entity
 @Table(name = "event_ticketTypes",uniqueConstraints = @UniqueConstraint(columnNames = {"event_id","ticketType_id"}))
-public class eventTicketType {
+public class EventTicketType {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private BigDecimal ticketPrice;
     private int numberOfTickets;
 
-    public eventTicketType(BigDecimal ticketPrice, Event event, Ticket_Type ticketType, int numberOfTickets) {
+    public EventTicketType(BigDecimal ticketPrice, Event event, TicketType ticketType, int numberOfTickets) {
         this.ticketPrice = ticketPrice;
         this.event = event;
         this.ticketType = ticketType;
         this.numberOfTickets = numberOfTickets;
     }
-    public eventTicketType() {}
+    public EventTicketType() {}
     public Long getId() {return id;}
     public void setId(Long id) {this.id = id;}
     public BigDecimal getTicketPrice() {return ticketPrice;}
@@ -26,8 +26,8 @@ public class eventTicketType {
     public void setNumberOfTickets(int numberOfTickets) {this.numberOfTickets = numberOfTickets;}
     public Event getEvent() {return event;}
     public void setEvent(Event event) {this.event = event;}
-    public Ticket_Type getTicketType() {return ticketType;}
-    public void setTicketType(Ticket_Type ticketType) {this.ticketType = ticketType;}
+    public TicketType getTicketType() {return ticketType;}
+    public void setTicketType(TicketType ticketType) {this.ticketType = ticketType;}
 
 
     @ManyToOne
@@ -35,5 +35,5 @@ public class eventTicketType {
     private Event event;
     @ManyToOne
     @JoinColumn(name = "ticketType_id")
-    private Ticket_Type ticketType;
+    private TicketType ticketType;
 }

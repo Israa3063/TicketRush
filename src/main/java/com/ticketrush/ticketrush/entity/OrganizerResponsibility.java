@@ -3,21 +3,19 @@ package com.ticketrush.ticketrush.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "organizer_responsibilities", uniqueConstraints = @UniqueConstraint(columnNames = {"user_id","event_id"}))
+@Table(name = "organizer_responsibilities", uniqueConstraints = @UniqueConstraint(columnNames = {"user_id","name"}))
 public class OrganizerResponsibility {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
-
     public OrganizerResponsibility() {}
     public OrganizerResponsibility(String name, User user, Event event) {
         this.name = name;
         this.user = user;
         this.event = event;
     }
-
     public Long getId() {return id;}
     public void setId(Long id) {this.id = id;}
     public String getName() {return name;}

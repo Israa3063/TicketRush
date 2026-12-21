@@ -15,19 +15,19 @@ public class Event {
     private LocalDateTime date;
     private String organization;
     private String description;
-    private int totalNumberOfTickets;
+  //  private int totalNumberOfTickets;
 
     public Event() {}
     public Event(String name, LocalDateTime date, String organization, String description,
                  int totalNumberOfTickets, Set<Booking> bookings,
                  Set<OrganizerResponsibility> organizerResponsibilities,
-                 Location location, Set<eventTicketType> eventTicketTypes)
+                 Location location, Set<EventTicketType> eventTicketTypes)
     {
         this.name = name;
         this.date = date;
         this.organization = organization;
         this.description = description;
-        this.totalNumberOfTickets = totalNumberOfTickets;
+    //    this.totalNumberOfTickets = totalNumberOfTickets;
         this.bookings = bookings;
         this.organizerResponsibilities = organizerResponsibilities;
         this.location = location;
@@ -44,16 +44,16 @@ public class Event {
     public void setOrganization(String organization) {this.organization = organization;}
     public String getDescription() {return description;}
     public void setDescription(String description) {this.description = description;}
-    public int getTotalNumberOfTickets() {return totalNumberOfTickets;}
-    public void setTotalNumberOfTickets(int totalNumberOfTickets) {this.totalNumberOfTickets = totalNumberOfTickets;}
+  //  public int getTotalNumberOfTickets() {return totalNumberOfTickets;}
+  //  public void setTotalNumberOfTickets(int totalNumberOfTickets) {this.totalNumberOfTickets = totalNumberOfTickets;}
     public Set<Booking> getBookings() {return bookings;}
     public void setBookings(Set<Booking> bookings) {this.bookings = bookings;}
     public Set<OrganizerResponsibility> getOrganizerResponsibilities() {return organizerResponsibilities;}
     public void setOrganizerResponsibilities(Set<OrganizerResponsibility> organizerResponsibilities) {this.organizerResponsibilities = organizerResponsibilities;}
     public Location getLocation() {return location;}
     public void setLocation(Location location) {this.location = location;}
-    public Set<eventTicketType> getEventTicketTypes() {return eventTicketTypes;}
-    public void setEventTicketTypes(Set<eventTicketType> eventTicketTypes) {this.eventTicketTypes = eventTicketTypes;}
+    public Set<EventTicketType> getEventTicketTypes() {return eventTicketTypes;}
+    public void setEventTicketTypes(Set<EventTicketType> eventTicketTypes) {this.eventTicketTypes = eventTicketTypes;}
 
     @OneToMany(mappedBy = "event")
     private Set<Booking> bookings = new HashSet<>();
@@ -63,7 +63,7 @@ public class Event {
     @JoinColumn(name = "location_id")
     private Location location;
     @OneToMany(mappedBy = "event")
-    private Set<eventTicketType> eventTicketTypes = new HashSet<>();
+    private Set<EventTicketType> eventTicketTypes = new HashSet<>();
 
 
 
