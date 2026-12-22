@@ -1,11 +1,9 @@
 package com.ticketrush.ticketrush.entity;
-
 import jakarta.persistence.*;
 
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 @Entity
 @Table(name = "users")
 public class User {
@@ -40,7 +38,6 @@ public class User {
     public void setUserRoles(Set<UserRole> userRoles) {this.userRoles = userRoles;}
     public Set<OrganizerResponsibility> getOrganizerResponsibilities() {return organizerResponsibilities;}
     public void setOrganizerResponsibilities(Set<OrganizerResponsibility> organizerResponsibilities) {this.organizerResponsibilities = organizerResponsibilities;}
-
     @OneToMany(mappedBy = "user")
     private Set<Booking> bookings = new HashSet<>();
     @OneToMany(mappedBy = "user")

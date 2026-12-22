@@ -26,14 +26,14 @@ public class BookingTicketType {
     public int getNumberOfTickets() {return numberOfTickets;}
     public void setNumberOfTickets(int numberOfTickets) {this.numberOfTickets = numberOfTickets;}
     public BigDecimal getUnitPrice() {return unitPrice;}
-    public void setUnitPrice(BigDecimal ticketPrice) {this.unitPrice = ticketPrice;}
+    public void setUnitPrice(BigDecimal unitPrice) {this.unitPrice = unitPrice;}
     public BigDecimal getTotalPrice() {return totalPrice;}
     public void setTotalPrice(BigDecimal totalPrice) {this.totalPrice = totalPrice;}
     public EventTicketType getEventTicketType() {return eventTicketType;}
     public void setEventTicketType(EventTicketType eventTicketType) { this.eventTicketType = eventTicketType;}
     public Booking getBooking() {return booking;}
     public void setBooking(Booking booking) {this.booking = booking;}
-    @OneToOne
+    @ManyToOne
     @JoinColumn(name = "eventTicketType_id")
     private EventTicketType eventTicketType;
     @ManyToOne
