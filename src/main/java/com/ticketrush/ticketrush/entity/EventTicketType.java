@@ -21,7 +21,7 @@ public class EventTicketType {
     public Long getId() {return id;}
     public void setId(Long id) {this.id = id;}
     public BigDecimal getUnitPrice() {return unitPrice;}
-    public void setUnitPrice(BigDecimal ticketPrice) {this.unitPrice = ticketPrice;}
+    public void setUnitPrice(BigDecimal g) {this.unitPrice = unitPrice;}
     public int getNumberOfTickets() {return numberOfTickets;}
     public void setNumberOfTickets(int numberOfTickets) {this.numberOfTickets = numberOfTickets;}
     public Event getEvent() {return event;}

@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 @Entity
-@Table(name = "users")
+@Table(name = "users",uniqueConstraints = @UniqueConstraint(columnNames = "email"))
 public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -13,13 +13,13 @@ public class User {
     private String name;
     private String email;
     private String phoneNumber;
-
+    private String password;
     public User() {}
-    public User(String name, String email, String phoneNumber, Set<Booking> bookings, Set<UserRole> userRoles, Set<OrganizerResponsibility> organizerResponsibilities)
-    {
+    public User(String name, String email, String phoneNumber, String password, Set<Booking> bookings, Set<UserRole> userRoles, Set<OrganizerResponsibility> organizerResponsibilities) {
         this.name = name;
         this.email = email;
         this.phoneNumber = phoneNumber;
+        this.password = password;
         this.bookings = bookings;
         this.userRoles = userRoles;
         this.organizerResponsibilities = organizerResponsibilities;
@@ -32,6 +32,8 @@ public class User {
     public void setEmail(String email) {this.email = email;}
     public String getPhoneNumber() {return phoneNumber;}
     public void setPhoneNumber(String phoneNumber) {this.phoneNumber = phoneNumber;}
+    public String getPassword() {return password;}
+    public void setPassword(String password) {this.password = password;}
     public Set<Booking> getBookings() {return bookings;}
     public void setBookings(Set<Booking> bookings) {this.bookings = bookings;}
     public Set<UserRole> getUserRoles() {return userRoles;}
